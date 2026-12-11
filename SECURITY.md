@@ -31,7 +31,7 @@ Include the `nfleet` version (`nfleet version`), affected command or component, 
    - App Type `tools/` (`nfleet type tool <type>:<tool>`) run directly on the controller machine as your OS user **without a sandbox**.
    - **Only install App Types from signed catalogs you trust or archives/folders you have audited (`--trust` + `--sha256`).**
 5. **Local-by-default HTTP listeners:**
-   - **Controller Web UI & API (`127.0.0.1:8088`):** Protected by API bearer tokens or single-use `nfleet ui open` login links plus same-origin checks. Keep `:8088` on loopback, Tailscale, or an SSH tunnel — never expose it directly to the public internet.
+   - **Controller Web UI & API (`127.0.0.1:8088`):** Protected by API bearer tokens or single-use `nfleet ui` login links plus same-origin checks. Keep `:8088` on loopback, Tailscale, or an SSH tunnel — never expose it directly to the public internet.
    - **Host-local Pause UI (`127.0.0.1:7420`):** Password-free by design for the person at the computer, bound to `127.0.0.1:7420` by default with `Host` and `Origin`/`Sec-Fetch-Site` guards.
 
 ---

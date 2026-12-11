@@ -164,9 +164,10 @@ when `--execute` is added):
    nfleet app secret set boinc-0001 application.account_key
    nfleet app deploy boinc-0001 --execute
    ```
-4. **Start and open the Web UI:**
+4. **Start the controller service and open the Web UI:**
    ```sh
-   nfleet ui open
+   nfleet controller start
+   nfleet ui
    ```
 
 Full documentation, guides and CLI reference:
@@ -176,14 +177,14 @@ Full documentation, guides and CLI reference:
 of the old one as above. Then, in your workspace:
 
 ```sh
-nfleet update                        # shows what the new version would change; changes nothing
-nfleet update controller --execute   # brings the workspace up to the new version
-nfleet ui restart                    # the controller now runs the new binary
-nfleet update                        # shows what is left for hosts, App Types and apps
+nfleet update                        # shows what the new version would change across all layers; changes nothing
+nfleet update --execute              # upgrades workspace, restarts a loopback controller service, and updates types, hosts and apps
 ```
 
-`nfleet update` names every step for hosts, App Types and apps and does none of them until you
-run it with `--execute`. The release notes say what a release changes and what to expect.
+Or update one layer at a time (`nfleet update controller --execute`, `nfleet update type --execute`,
+`nfleet update host --execute`, `nfleet update app --execute`). If `controller.listen` is set to a
+non-loopback network address, run `nfleet controller restart` after `nfleet update controller --execute`
+so the service runs the new binary. The release notes say what a release changes and what to expect.
 
 ## How nfleet tells you about a new release
 
