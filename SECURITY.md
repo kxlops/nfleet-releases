@@ -22,7 +22,7 @@ Include the `nfleet` version (`nfleet version`), affected command or component, 
    - `nfleet host bootstrap <host> --execute` sets up a dedicated account (default `nfleet`) with the controller workspace's SSH public key and writes `/etc/sudoers.d/nfleet` with passwordless `sudo` (`NOPASSWD: ALL`).
    - Treat the managed SSH account as **root-equivalent** on that computer.
 2. **Controller workspace holds fleet-wide credentials:**
-   - The controller workspace stores the SSH private key (`.data/nfleet/ssh/id_ed25519`), pinned `known_hosts`, local owner API token (`.data/nfleet/api-owner.token`), and plaintext app secrets (`apps/<id>/secrets.yaml`), all with `0600` file permissions.
+   - The controller workspace stores the SSH private key (`.data/nfleet/ssh/id_ed25519`), pinned `known_hosts`, local owner API token (`.data/nfleet/api-owner.token`), and plaintext app secrets (`.secrets/<id>.yaml`), all with `0600` file permissions.
    - Compromising the controller workspace compromises every managed host. Keep the controller workspace on a trusted, access-controlled machine and back it up securely.
 3. **Host agent (`nfleet-node`) mounts `/var/run/docker.sock`:**
    - `nfleet-node` runs on each provisioned host with `/var/run/docker.sock` mounted so it can collect container metrics, switch weekly CPU/memory schedules, and manage container holds. Docker socket access is root-equivalent on the host.

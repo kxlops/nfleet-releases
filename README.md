@@ -194,7 +194,7 @@ line after a command. `nfleet version --check` looks right now.
 
 nfleet only tells. It never downloads or installs a release by itself: replacing the binary is
 always the steps above, done by you. The check is turned off with `releases.check_interval: "0s"`
-in the workspace's `.nfleet.yml`.
+in the workspace's `nfleet.yaml`.
 
 `releases.yaml` in this repository lists the releases in a plain file (with their SHA-256 sums)
 for a workspace that should read a file instead of the GitHub API, or a mirror of it.
